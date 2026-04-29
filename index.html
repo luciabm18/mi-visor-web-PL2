@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Resultados de la PL2</h1>
+    <table id="tablaResultados" border="1">
+        <tr><th>Usuario</th><th>Fase</th><th>Resultado</th><th>Fecha</th></tr>
+    </table>
+
+    <script>
+        // Sustituye con TU URL de la función (quítale el código de seguridad al final para el GET)
+        const URL_API = "https://practica2pap-d3gke4hwd9ejbpev.spaincentral-01.azurewebsites.net/api/httpTrigger1" ;
+
+        fetch(URL_API)
+            .then(res => res.json())
+            .then(data => {
+                const tabla = document.getElementById("tablaResultados");
+                data.forEach(item => {
+                    tabla.innerHTML += `<tr><td>${item.usuario}</td><td>${item.fase}</td><td>${item.resultado}</td><td>${item.fecha}</td></tr>`;
+                });
+            });
+    </script>
+</body>
+</html>
